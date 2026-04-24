@@ -48,14 +48,16 @@ function makeFixations(textContent: string) {
 		return `<br-fixation fixation-strength="1">${textContent}</br-fixation>`;
 	}
 
-	const fixationsSplits = new Array(COMPUTED_MAX_FIXATION_PARTS).fill(null).map((item, index) => {
+	let result = '';
+	for (let index = 0; index < COMPUTED_MAX_FIXATION_PARTS; index++) {
 		const wordStartBoundary = index * fixationWidth;
-		const wordEndBoundary = wordStartBoundary + fixationWidth > textContent.length ? textContent.length : wordStartBoundary + fixationWidth;
+		const wordEndBoundary =
+			wordStartBoundary + fixationWidth > textContent.length ? textContent.length : wordStartBoundary + fixationWidth;
 
-		return `<br-fixation fixation-strength="${index + 1}">${textContent.slice(wordStartBoundary, wordEndBoundary)}</br-fixation>`;
-	});
+		result += `<br-fixation fixation-strength="${index + 1}">${textContent.slice(wordStartBoundary, wordEndBoundary)}</br-fixation>`;
+	}
 
-	return fixationsSplits.join('');
+	return result;
 }
 
 function isTextNodeWithLatex(node: Node) {
